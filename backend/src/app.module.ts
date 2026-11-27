@@ -1,6 +1,7 @@
 import { Controller, Get, Header, Module } from "@nestjs/common";
 import { TypeOrmModule } from "@nestjs/typeorm";
 import { DataSource } from "typeorm";
+import { TallerModule } from "./taller.module";
 
 @Controller("salud")
 class SaludController {
@@ -48,8 +49,9 @@ main{background:white;padding:32px;border-radius:16px;max-width:560px;margin:20p
       password: process.env.DB_PASSWORD,
       database: process.env.DB_NAME || "repaso-typescript",
       autoLoadEntities: true,
-      synchronize: false,
+      synchronize: true,
     }),
+    TallerModule,
   ],
   controllers: [SaludController],
 })
